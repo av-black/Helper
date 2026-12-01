@@ -15,6 +15,53 @@ final class MapViewController: UIViewController {
     private let mapViewModel: MapViewModelProtocol
     private let mapView = MKMapView()
     
+    private lazy var zoomInButton: UIButton = {
+        let button = UIButton()
+        button.setImage(UIImage(systemName: "plus"), for: .normal)
+        button.addTarget(
+            self,
+            action: #selector(zoomInAction),
+            for: .touchUpInside
+        )
+        
+        return button
+    }()
+    
+    private lazy var zoomOutButton: UIButton = {
+        let button = UIButton()
+        button.setImage(UIImage(systemName: "minus"), for: .normal)
+        button.addTarget(
+            self,
+            action: #selector(zoomOutAction),
+            for: .touchUpInside
+        )
+        
+        return button
+    }()
+    
+    private lazy var userLocationButton: UIButton = {
+        let button = UIButton()
+        button.setImage(UIImage(systemName: "location.fill"), for: .normal)
+        button.addTarget(
+            self,
+            action: #selector(userLocationAction),
+            for: .touchUpInside
+        )
+        
+        return button
+    }()
+    
+    private lazy var buttonsStackView: UIStackView = {
+        let stack = UIStackView()
+        
+        stack.axis = .vertical
+        stack.spacing = 10
+        stack.alignment = .center
+        stack.distribution = .fillEqually
+                
+        return stack
+    }()
+        
     // MARK: - Init
     
     init(mapViewModel: MapViewModelProtocol) {
@@ -31,17 +78,59 @@ final class MapViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        setupMapView()
+        setupViews()
     }
     
-    // MARK: - Private methods
+    // MARK: - Public Methods
     
-    private func setupMapView() {
-        view.addSubview(mapView)
+    @objc func zoomInAction() {
+        
+    }
+    
+    @objc func zoomOutAction() {
+        
+    }
+    
+    @objc func userLocationAction() {
+        
+    }
+}
+
+// MARK: - Private methods
+
+private extension MapViewController {
+    func setupViews() {
+        [mapView, buttonsStackView].forEach(view.addSubview)
         
         mapView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
+        }
+        
+        buttonsStackView.snp.makeConstraints { make in
+            make.centerY.equalToSuperview()
+            make.trailing.equalToSuperview().inset(15)
             
+        }
+        
+        [zoomInButton, zoomOutButton, userLocationButton].forEach {
+            buttonsStackView.addArrangedSubview($0)
+            $0.backgroundColor = .white
+            $0.tintColor = .darkGray
+            $0.layer.cornerRadius = 12
+            
+            $0.snp.makeConstraints { make in
+                make.size.equalTo(44)
+            }
         }
     }
 }
+
+// MARK: - Preview
+
+#Preview {
+    MapViewController(
+        mapViewModel: MapViewModel()
+    )
+}
+
+
