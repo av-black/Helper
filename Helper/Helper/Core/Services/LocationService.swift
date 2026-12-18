@@ -28,16 +28,11 @@ final class LocationService: NSObject, LocationServiceProtocol {
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
             
-        case .restricted:
-            print("Access is restricted")
+        case .restricted, .denied, .authorizedWhenInUse, .authorizedAlways:
+            break
             
-        case .denied:
-            print("Access is denied")
-            
-        case .authorizedWhenInUse, .authorizedAlways:
-            print("Access is granted")
-            
-        @unknown default: break
+        @unknown default:
+            break
         }
     }
     
