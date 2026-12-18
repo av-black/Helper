@@ -8,5 +8,6 @@
 import Foundation
 
 protocol LocationServiceProtocol {
-    
+    func requestLocationAuthorizationIfNeeded()
+    func isLocationAuthorized() -> Bool
 }
