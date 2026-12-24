@@ -8,5 +8,5 @@
 import Foundation
 
 protocol MapViewModelProtocol {
-    
+    func viewDidAppear()
 }

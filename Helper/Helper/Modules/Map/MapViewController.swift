@@ -81,6 +81,12 @@ final class MapViewController: UIViewController {
         setupViews()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        mapViewModel.viewDidAppear()
+    }
+    
     // MARK: - Public Methods
     
     @objc func zoomInAction() {
@@ -123,14 +129,6 @@ private extension MapViewController {
             }
         }
     }
-}
-
-// MARK: - Preview
-
-#Preview {
-    MapViewController(
-        mapViewModel: MapViewModel()
-    )
 }
 
 
