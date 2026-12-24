@@ -8,14 +8,16 @@
 import UIKit
 
 final class ModulesFactory {
-    let serviceFactory: ServiceFactoryProtocol
+    private let serviceFactory: ServiceFactoryProtocol
     
     init(serviceFactory: ServiceFactoryProtocol) {
         self.serviceFactory = serviceFactory
     }
     
     func makeMapViewController() -> UIViewController {
-        let viewModel = MapViewModel()
+        let viewModel = MapViewModel(
+            locationService: serviceFactory.locationService
+        )
         return MapViewController(mapViewModel: viewModel)
     }
     
